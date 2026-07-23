@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Actualizar esta página cada mes o dos; mover la versión anterior al historial de abajo.
+const actualizado = '2026-07-22';
+---
+
+<Base title="ahora" description="Qué está haciendo Aristeo Ibarra este trimestre." active="ahora">
+  <section class="page wrap">
+    <span class="mnote">— ahora<br />se actualiza cada<br />uno o dos meses</span>
+    <h1 class="page-title">Ahora</h1>
+    <p class="page-meta">actualizado {actualizado}</p>
+
+    <div class="prose">
+      <ul>
+        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit — sed do eiusmod tempor incididunt ut labore.</li>
+        <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</li>
+        <li>Duis aute irure dolor in reprehenderit, in voluptate velit esse.</li>
+      </ul>
+      <p><em>Esta página sigue la idea de <a href="https://nownownow.com/about">nownownow.com</a>: en vez de una bio estática, lo que estoy haciendo ahora.</em></p>
+    </div>
+  </section>
+</Base>

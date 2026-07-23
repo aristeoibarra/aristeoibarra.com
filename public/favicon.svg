@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    text { fill: #182238; }
+    @media (prefers-color-scheme: dark) { text { fill: #dfe6f2; } }
+  </style>
+  <text x="50" y="76" text-anchor="middle" font-size="105" font-family="ui-monospace, 'SF Mono', Menlo, monospace">~</text>
+</svg>

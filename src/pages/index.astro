@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const notas = (await getCollection('notas', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base>
+  <header class="cover wrap">
+    <p class="bio">Construyo software. Estás en mi cuaderno público: aquí escribo de lo que voy aprendiendo y de lo que tenga ganas de compartir.</p>
+
+    <div class="recent">
+      <h2>notas recientes</h2>
+      <ul class="nota-list">
+        {notas.map((nota) => (
+          <li>
+            <a href={`/notas/${nota.id}`}>{nota.data.title}</a>
+            <span class="leader"></span>
+            <time datetime={fmt(nota.data.date)}>{fmt(nota.data.date)}</time>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="now-line">
+      <span class="k">ahora →</span>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit — sed do <a href="/ahora">eiusmod tempor</a>.</p>
+    </div>
+  </header>
+</Base>

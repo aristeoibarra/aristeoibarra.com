@@ -1,0 +1,352 @@
+/* ═══════════════════════════════════════════════════════════
+   aristeoibarra.com — «el beat y el flow»
+   flow: Alegreya (prosa, títulos, citas)
+   beat: Iosevka (fechas, tags, rutas, código, navegación)
+   tempo: 85 bpm — toda transición dura un dieciseisavo (176 ms)
+   color: tinta y papel; el único color es ambiental (hora azul)
+   ═══════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'Alegreya';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/alegreya-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya';
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/alegreya-var-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Iosevka';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/iosevka-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Iosevka';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/iosevka-500.woff2') format('woff2');
+}
+
+:root {
+  /* cal — mediodía */
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #edeff2;
+  --ink: #182238;
+  --ink-muted: #5f6b80;
+  --line: #dfe3e9;
+  --accent: #a9b1bf;      /* subrayado en reposo */
+  --accent-ink: #182238;  /* énfasis: tinta plena */
+  --sel-bg: #182238;      /* selección invertida */
+  --sel-ink: #f5f6f8;
+  --font-flow: 'Alegreya', 'Iowan Old Style', Georgia, serif;
+  --font-beat: 'Iosevka', ui-monospace, 'SF Mono', Menlo, monospace;
+  --measure: 40rem;
+  /* tempo */
+  --beat: 176ms;
+  --beat-2: 352ms;
+  /* código monocromo (shiki css-variables) */
+  --astro-code-color-text: var(--ink);
+  --astro-code-color-background: var(--surface);
+  --astro-code-token-comment: var(--ink-muted);
+  --astro-code-token-punctuation: var(--ink-muted);
+  --astro-code-token-string: var(--ink-muted);
+  --astro-code-token-string-expression: var(--ink-muted);
+  --astro-code-token-constant: var(--ink);
+  --astro-code-token-keyword: var(--ink);
+  --astro-code-token-function: var(--ink);
+  --astro-code-token-parameter: var(--ink);
+  --astro-code-token-link: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* hora azul — madrugada */
+    color-scheme: dark;
+    --bg: #0d1626;
+    --surface: #141f33;
+    --ink: #dfe6f2;
+    --ink-muted: #7f8ca3;
+    --line: #22304a;
+    --accent: #56637d;
+    --accent-ink: #dfe6f2;
+    --sel-bg: #dfe6f2;
+    --sel-ink: #0d1626;
+  }
+}
+
+/* ── base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-flow);
+  line-height: 1.62;
+  transition: background-color var(--beat-2) ease, color var(--beat-2) ease;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+::selection { background: var(--sel-bg); color: var(--sel-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+img { max-width: 100%; height: auto; }
+
+.wrap { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
+
+/* ── nav ── */
+nav.site {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 0;
+  font-family: var(--font-beat);
+  font-size: .84rem;
+  width: 100%;
+}
+.wordmark { color: var(--ink); text-decoration: none; font-weight: 500; letter-spacing: .02em; }
+.wordmark span { color: var(--ink-muted); }
+nav.site ul { display: flex; gap: 1.5rem; list-style: none; }
+nav.site ul a { color: var(--ink-muted); text-decoration: none; transition: color var(--beat) ease; }
+nav.site ul a:hover { color: var(--accent-ink); }
+nav.site ul a[aria-current="page"] { color: var(--ink); }
+
+/* ── portada ── */
+.cover { padding: 5rem 0 4.5rem; }
+.bio {
+  font-size: clamp(1.45rem, 4.2vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+  max-width: 21em;
+}
+.bio em { font-style: italic; }
+
+.recent { margin-top: 3.5rem; }
+.recent h2, .list-label {
+  font-family: var(--font-beat);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: lowercase;
+  color: var(--ink-muted);
+  margin-bottom: 1.1rem;
+}
+.nota-list { list-style: none; display: flex; flex-direction: column; gap: .85rem; }
+.nota-list li { display: flex; align-items: baseline; gap: .7rem; }
+.nota-list li a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.14rem;
+  font-weight: 500;
+  transition: color var(--beat) ease;
+}
+.nota-list li a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.leader { flex: 1; border-bottom: 1px dotted var(--line); transform: translateY(-.28em); min-width: 2rem; }
+.nota-list time {
+  font-family: var(--font-beat);
+  font-size: .74rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.now-line {
+  margin-top: 3.5rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+.now-line .k {
+  font-family: var(--font-beat);
+  font-size: .74rem;
+  letter-spacing: .14em;
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+.now-line p { font-size: 1.02rem; color: var(--ink-muted); font-style: italic; }
+.now-line a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; transition: color var(--beat) ease; }
+.now-line a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+
+/* ── compás ── */
+.divider {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  text-align: center;
+  font-family: var(--font-beat);
+  font-size: .9rem;
+  letter-spacing: .8em;
+  color: var(--ink-muted);
+}
+.divider .one { color: var(--accent-ink); }
+
+/* ── marginalia ── */
+.mnote {
+  font-family: var(--font-beat);
+  font-size: .72rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  display: block;
+  margin-bottom: 1rem;
+}
+.mnote b { color: var(--accent-ink); font-weight: 500; }
+@media (min-width: 1150px) {
+  .mnote {
+    float: left;
+    width: 9.5rem;
+    margin-left: -12rem;
+    margin-bottom: 0;
+    text-align: right;
+    padding-top: .45em;
+  }
+}
+
+/* ── páginas y notas ── */
+.page { padding: 4.5rem 0; }
+.page-title {
+  font-size: clamp(1.95rem, 5.5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+  margin-bottom: .9rem;
+}
+.page-meta {
+  font-family: var(--font-beat);
+  font-size: .76rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2.6rem;
+}
+.page-meta a { color: var(--accent-ink); text-decoration: none; }
+.page-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.prose { font-size: 1.1875rem; }
+.prose p { margin-bottom: 1.35rem; }
+.prose > :last-child { margin-bottom: 0; }
+.prose h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 2.6rem 0 1.1rem;
+}
+.prose h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 2rem 0 .9rem;
+}
+.prose em { font-style: italic; }
+.prose strong { font-weight: 600; }
+.prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color var(--beat) ease;
+}
+.prose a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+.prose blockquote {
+  margin: 2rem 0;
+  padding-left: 1.3rem;
+  border-left: 2px solid currentColor;
+  font-style: italic;
+  font-size: 1.26rem;
+  line-height: 1.45;
+}
+.prose blockquote p { margin-bottom: 0; }
+.prose ul, .prose ol { list-style: none; margin: 0 0 1.35rem; }
+.prose li { padding-left: 1.4rem; position: relative; margin-bottom: .55rem; }
+.prose ul li::before { content: "—"; position: absolute; left: 0; color: var(--accent-ink); }
+.prose ol { counter-reset: item; }
+.prose ol li::before {
+  counter-increment: item;
+  content: counter(item);
+  position: absolute; left: 0;
+  font-family: var(--font-beat);
+  font-size: .8em;
+  color: var(--ink-muted);
+  top: .2em;
+}
+.prose code {
+  font-family: var(--font-beat);
+  font-size: .84em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: .1em .38em;
+}
+.prose pre {
+  background: var(--surface) !important;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.05rem 1.25rem;
+  overflow-x: auto;
+  margin: 1.8rem 0;
+}
+.prose pre code {
+  background: none; border: 0; padding: 0;
+  font-size: .8rem; line-height: 1.7;
+}
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+.prose table { border-collapse: collapse; margin: 1.8rem 0; font-size: .95rem; width: 100%; }
+.prose th, .prose td { border-bottom: 1px solid var(--line); padding: .5rem .7rem; text-align: left; }
+.prose th { font-family: var(--font-beat); font-size: .72rem; letter-spacing: .1em; color: var(--ink-muted); font-weight: 500; }
+
+/* bloques mono de datos (timeline del cv, etc.) */
+.beat-block {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.05rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-beat);
+  font-size: .8rem;
+  line-height: 1.85;
+  color: var(--ink-muted);
+  margin: 1.8rem 0;
+  white-space: pre;
+}
+.beat-block b { color: var(--ink); font-weight: 500; }
+
+.backlink {
+  margin-top: 3rem;
+  font-family: var(--font-beat);
+  font-size: .8rem;
+}
+.backlink a { color: var(--ink-muted); text-decoration: none; transition: color var(--beat) ease; }
+.backlink a:hover { color: var(--accent-ink); }
+
+/* ── colofón ── */
+footer.colophon {
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+  padding: 2.2rem 1.25rem 3.5rem;
+}
+.colophon .inner {
+  max-width: var(--measure);
+  margin: 0 auto;
+  font-family: var(--font-beat);
+  font-size: .72rem;
+  line-height: 2;
+  color: var(--ink-muted);
+}
+.colophon a { color: var(--accent-ink); text-decoration: none; }
+.colophon a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.colophon .sep { margin: 0 .45rem; opacity: .55; }

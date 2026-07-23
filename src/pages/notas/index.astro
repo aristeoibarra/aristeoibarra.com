@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const notas = (await getCollection('notas', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base title="notas" description="Todas las notas del cuaderno, lo más reciente arriba." active="notas">
+  <section class="page wrap">
+    <span class="mnote">— notas<br />un stream, sin secciones:<br />los tags son el mapa</span>
+    <h1 class="list-label">todas las notas · {notas.length}</h1>
+    <ul class="nota-list">
+      {notas.map((nota) => (
+        <li>
+          <a href={`/notas/${nota.id}`}>{nota.data.title}</a>
+          <span class="leader"></span>
+          <time datetime={fmt(nota.data.date)}>{fmt(nota.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="setup" description="Escritorio, terminal, editor y flujo de agentes de Aristeo Ibarra.">
+  <section class="page wrap">
+    <span class="mnote">— setup<br />nota fija;<br />cambia poco</span>
+    <h1 class="page-title">Setup</h1>
+
+    <div class="prose">
+      <p>Vivo en la terminal. Todo lo demás es circunstancial — y casi todo se opera sin tocar el ratón.</p>
+
+      <h2>Escritorio</h2>
+      <ul>
+        <li><strong>yabai</strong> + <strong>skhd</strong> — ventanas en mosaico y atajos globales. macOS domado a punta de teclado.</li>
+      </ul>
+
+      <h2>Terminal</h2>
+      <ul>
+        <li><strong>Alacritty</strong> con JetBrainsMono Nerd Font a 18 pt.</li>
+        <li><strong>tmux</strong> + <strong>sesh</strong> — sesiones persistentes por proyecto; nada se pierde al cerrar.</li>
+        <li><strong>zsh</strong> sin frameworks — plugins sueltos vía brew, prompt con <strong>starship</strong>, historial con <strong>atuin</strong>.</li>
+      </ul>
+
+      <h2>Editor</h2>
+      <ul>
+        <li><strong>nvim</strong> configurado a mano — lazy.nvim, LSP, Telescope. No es una distro: cada plugin está ahí por algo. Hoy es más sala de revisión que de escritura.</li>
+      </ul>
+
+      <h2>Git</h2>
+      <ul>
+        <li><strong>lazygit</strong> (alias <code>lg</code>) con <strong>delta</strong> de pager y <strong>difft</strong> para diffs estructurales.</li>
+      </ul>
+
+      <h2>CLI</h2>
+      <ul>
+        <li><code>rg</code>, <code>fd</code>, <code>fzf</code>, <code>zoxide</code> — buscar y moverse.</li>
+        <li><code>eza</code>, <code>bat</code>, <code>yazi</code> — ver y navegar archivos.</li>
+        <li><code>sd</code>, <code>jq</code>, <code>ast-grep</code>, <code>scc</code> — transformar y medir.</li>
+        <li><code>gh</code> — todo GitHub sin salir de la terminal.</li>
+      </ul>
+
+      <h2>Un solo tema</h2>
+      <ul>
+        <li>Un script propio (<code>theme</code>) sincroniza los colores de nvim, alacritty, tmux, starship, lazygit, delta y fzf con un comando. Hoy: Catppuccin Mocha en todo.</li>
+      </ul>
+
+      <h2>Agentes</h2>
+      <ul>
+        <li><strong>Claude Code</strong> como herramienta principal de trabajo, con hooks y statusline propios.</li>
+      </ul>
+
+      <p>Todo lo de arriba es reproducible: está en <a href="https://github.com/aristeoibarra/dotfiles">github.com/aristeoibarra/dotfiles</a>, symlinks incluidos.</p>
+    </div>
+  </section>
+</Base>

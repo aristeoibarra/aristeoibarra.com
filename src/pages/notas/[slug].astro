@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Compas from '../../components/Compas.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const notas = await getCollection('notas', ({ data }) => !data.draft);
+  return notas.map((nota) => ({ params: { slug: nota.id }, props: { nota } }));
+}
+
+const { nota } = Astro.props;
+const { Content } = await render(nota);
+
+const fecha = nota.data.date.toISOString().slice(0, 10);
+const minutos = Math.max(1, Math.round((nota.body ?? '').split(/\s+/).length / 200));
+const numero = nota.data.num !== undefined ? `#${String(nota.data.num).padStart(3, '0')}` : null;
+---
+
+<Base title={nota.data.title} active="notas">
+  <article class="page wrap">
+    {numero && <span class="mnote">— nota <b>{numero}</b></span>}
+    <h1 class="page-title">{nota.data.title}</h1>
+    <p class="page-meta">
+      {fecha} · {minutos} min{nota.data.tags.length > 0 && ' · '}
+      {nota.data.tags.map((tag, i) => (
+        <>{i > 0 && ' '}<span>#{tag}</span></>
+      ))}
+    </p>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <p class="backlink"><a href="/notas">← todas las notas</a></p>
+  </article>
+
+  <Compas />
+</Base>
